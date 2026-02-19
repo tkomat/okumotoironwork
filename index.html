@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有限会社 奥本鉄工所 | 広島の精密金属加工・旋盤・マシニング</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-dark: #0a0a0a;
+            --brand-gold: #c5a059;
+            --brand-gold-light: #d4b476;
+            --brand-blue: #0f172a;
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.5)), 
+                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            height: 100vh;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--brand-gold);
+            margin: 1.5rem auto 0;
+        }
+        .card-dark {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .card-dark:hover {
+            border: 1px solid rgba(197, 160, 89, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -150%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.03), transparent);
+            transform: rotate(45deg);
+            transition: 0.8s;
+            pointer-events: none;
+        }
+        .shimmer:hover::after {
+            left: 100%;
+        }
+        .equipment-list dt {
+            color: var(--brand-gold);
+            font-weight: 700;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            margin-top: 1.25rem;
+        }
+        .equipment-list dd {
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+        .equipment-list span {
+            display: block;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            margin-top: 2px;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Mobile menu overlay */
+        #mobile-menu-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-900 selection:text-white">
+
+    <!-- Header -->
+    <header class="fixed w-full bg-black/80 backdrop-blur-xl border-b border-white/5 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 border-2 border-[#c5a059] flex items-center justify-center rounded-sm group-hover:bg-[#c5a059] transition-colors duration-300">
+                    <span class="text-[#c5a059] group-hover:text-black font-bold text-xl font-serif">奥</span>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-lg font-bold tracking-widest text-white leading-tight">有限会社 奥本鉄工所</h1>
+                    <span class="text-[9px] text-[#c5a059] tracking-[0.2em] uppercase font-medium">Okumoto Iron Works Ltd.</span>
+                </div>
+            </a>
+            
+            <nav class="hidden lg:flex gap-10 font-medium text-xs tracking-[0.2em] text-slate-300">
+                <a href="#home" class="hover:text-[#c5a059] transition-colors">HOME</a>
+                <a href="#services" class="hover:text-[#c5a059] transition-colors">SERVICE</a>
+                <a href="#strength" class="hover:text-[#c5a059] transition-colors">STRENGTH</a>
+                <a href="#equipment" class="hover:text-[#c5a059] transition-colors">EQUIPMENT</a>
+                <a href="#company" class="hover:text-[#c5a059] transition-colors">COMPANY</a>
+                <a href="#contact" class="ml-4 px-6 py-2 border border-[#c5a059] text-[#c5a059] hover:bg-[#c5a059] hover:text-black transition-all duration-300">CONTACT</a>
+            </nav>
+
+            <button onclick="toggleMenu()" class="lg:hidden text-[#c5a059] text-2xl p-2 focus:outline-none" aria-label="メニューを開く">
+                <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black z-[40] hidden flex-col items-center justify-center space-y-8 text-center">
+        <a href="#home" onclick="toggleMenu()" class="text-2xl tracking-[0.3em] font-serif">HOME</a>
+        <a href="#services" onclick="toggleMenu()" class="text-2xl tracking-[0.3em] font-serif">SERVICE</a>
+        <a href="#strength" onclick="toggleMenu()" class="text-2xl tracking-[0.3em] font-serif">STRENGTH</a>
+        <a href="#equipment" onclick="toggleMenu()" class="text-2xl tracking-[0.3em] font-serif">EQUIPMENT</a>
+        <a href="#company" onclick="toggleMenu()" class="text-2xl tracking-[0.3em] font-serif">COMPANY</a>
+        <a href="#contact" onclick="toggleMenu()" class="text-2xl tracking-[0.3em] font-serif text-[#c5a059] border border-[#c5a059] px-8 py-2">CONTACT</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg flex items-center justify-center text-center text-white relative">
+        <div class="container px-6 relative z-10">
+            <div class="mb-6 inline-block px-5 py-1.5 border border-[#c5a059]/40 text-[#c5a059] text-[10px] tracking-[0.4em] uppercase animate-pulse">
+                Since 1948 - Hiroshima Japan
+            </div>
+            <h2 class="text-4xl md:text-7xl font-bold mb-10 leading-tight tracking-tighter font-serif">
+                確かな技術を研ぎ、<br>
+                <span class="text-[#c5a059]">新たな未来を削り出す。</span>
+            </h2>
+            <div class="w-16 h-0.5 bg-[#c5a059] mx-auto mb-10"></div>
+            <p class="text-sm md:text-lg mb-12 text-slate-300 max-w-2xl mx-auto leading-loose tracking-[0.15em] font-light">
+                昭和23年の創業以来、広島の地で歩み続けた金属加工の歴史。<br class="hidden md:block">
+                熟練の職人技と最新鋭の設備を融合させ、お客様の理想を形にします。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <a href="#services" class="px-12 py-4 bg-[#c5a059] text-black font-bold tracking-[0.2em] text-sm hover:bg-[#d4b476] transition-all transform hover:-translate-y-1 shadow-lg shadow-black/50">
+                    事業内容を見る
+                </a>
+                <a href="#contact" class="px-12 py-4 border border-white/20 text-white font-bold tracking-[0.2em] text-sm hover:bg-white hover:text-black transition-all">
+                    お問い合わせ
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 bg-[#0f172a]">
+        <div class="container mx-auto px-6">
+            <div class="fade-in text-center mb-24">
+                <p class="text-[#c5a059] text-[10px] tracking-[0.5em] mb-3 uppercase">Business Operations</p>
+                <h3 class="text-3xl md:text-4xl font-bold section-title font-serif">事業内容</h3>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="fade-in card-dark p-12 shimmer group">
+                    <div class="w-14 h-14 mb-10 flex items-center justify-center bg-white/5 border border-white/10 group-hover:border-[#c5a059]/50 transition-all duration-500">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#c5a059]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-6 text-white tracking-widest font-serif">複合・旋削加工</h4>
+                    <p class="text-slate-400 leading-loose text-sm font-light">
+                        最新のNC旋盤・複合旋盤（MAZAK QUICK TURNシリーズ等）を駆使。複雑な形状の旋削から、±μm単位の精密仕上げまで、高品質な加工を実現します。
+                    </p>
+                </div>
+
+                <div class="fade-in card-dark p-12 shimmer group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 mb-10 flex items-center justify-center bg-white/5 border border-white/10 group-hover:border-[#c5a059]/50 transition-all duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#c5a059]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-6 text-white tracking-widest font-serif">大型・5軸マシニング</h4>
+                    <p class="text-slate-400 leading-loose text-sm font-light">
+                        X2000mmの大型加工に対応するMILLACや、ワンチャックで複雑形状を削り出す5軸加工機（MX-520）を保有。工程集約による高効率な製作が可能です。
+                    </p>
+                </div>
+
+                <div class="fade-in card-dark p-12 shimmer group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 mb-10 flex items-center justify-center bg-white/5 border border-white/10 group-hover:border-[#c5a059]/50 transition-all duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#c5a059]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-6 text-white tracking-widest font-serif">一貫製作・品質保証</h4>
+                    <p class="text-slate-400 leading-loose text-sm font-light">
+                        製缶・溶接から精密測定まで。3D測定器による厳格な品質検査を行い、協力会社との連携により熱処理・表面処理を含めた一貫体制を提供します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strength Section -->
+    <section id="strength" class="py-32 bg-[#0a0a0a] border-y border-white/5 relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="fade-in">
+                    <p class="text-[#c5a059] text-[10px] tracking-[0.5em] mb-4 uppercase">Core Strengths</p>
+                    <h3 class="text-3xl md:text-4xl font-bold font-serif mb-16">奥本鉄工所の強み</h3>
+                    <p class="text-base md:text-xl text-slate-300 leading-loose mb-20 tracking-[0.1em] font-light">
+                        私たちは単なる「削り」のプロフェッショナルではありません。<br class="hidden md:block">
+                        広島の産業を支えるパートナーとして、材料手配から最終処理まで<br class="hidden md:block">
+                        <span class="text-[#c5a059] font-medium border-b border-[#c5a059]">「ワンストップ・高品質・スピード対応」</span>をお約束します。
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-10 text-left">
+                    <div class="fade-in group" style="transition-delay: 100ms;">
+                        <div class="text-[#c5a059] mb-4 font-serif text-3xl opacity-30">01</div>
+                        <h4 class="text-white font-bold mb-4 font-serif text-lg tracking-widest border-l-2 border-[#c5a059] pl-4">一貫対応体制</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed font-light">図面一枚から、材料調達、機械加工、溶接、表面処理、組立まで一手に引き受けます。管理コストの低減に貢献します。</p>
+                    </div>
+                    <div class="fade-in group" style="transition-delay: 200ms;">
+                        <div class="text-[#c5a059] mb-4 font-serif text-3xl opacity-30">02</div>
+                        <h4 class="text-white font-bold mb-4 font-serif text-lg tracking-widest border-l-2 border-[#c5a059] pl-4">高度な技術ネットワーク</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed font-light">長年の歴史で培った地場企業との強力な連携により、自社設備以外の特殊加工が必要な案件にも柔軟に対応いたします。</p>
+                    </div>
+                    <div class="fade-in group" style="transition-delay: 300ms;">
+                        <div class="text-[#c5a059] mb-4 font-serif text-3xl opacity-30">03</div>
+                        <h4 class="text-white font-bold mb-4 font-serif text-lg tracking-widest border-l-2 border-[#c5a059] pl-4">難加工への挑戦</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed font-light">ステンレス、チタン、難削材、複雑形状の試作など、他社で断られた案件も「どうすればできるか」を第一に考え、具現化します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute -right-20 -top-20 w-80 h-80 bg-[#c5a059]/5 blur-[100px] rounded-full"></div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section id="equipment" class="py-32 bg-[#0f172a] relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="fade-in text-center mb-24">
+                <p class="text-[#c5a059] text-[10px] tracking-[0.5em] mb-3 uppercase">Equipment & Technology</p>
+                <h3 class="text-3xl md:text-4xl font-bold font-serif section-title">主要設備</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+                <!-- Machining Centers -->
+                <div class="fade-in space-y-8">
+                    <h4 class="text-lg font-bold border-b border-[#c5a059]/30 pb-4 flex items-center gap-3">
+                        <span class="w-2 h-2 bg-[#c5a059] rotate-45"></span>
+                        マシニング・5軸加工
+                    </h4>
+                    <dl class="equipment-list">
+                        <dt>マシニングセンタ</dt>
+                        <dd>MILLAC 852VⅡ (オークマ)<span>ストローク：X2000 / Y850 / Z750</span></dd>
+                        
+                        <dt>5軸加工機</dt>
+                        <dd>MX-520 (マツウラ)<span>ストローク：X630 / Y520 / Z450</span></dd>
+                        
+                        <dt>立形マシニングセンタ</dt>
+                        <dd>MB-56VA (オークマ)<span>ストローク：X1050 / Y560 / Z460</span></dd>
+
+                        
+    
+                    </dl>
+                </div>
+
+                <!-- Lathes -->
+                <div class="fade-in space-y-8" style="transition-delay: 100ms;">
+                    <h4 class="text-lg font-bold border-b border-[#c5a059]/30 pb-4 flex items-center gap-3">
+                        <span class="w-2 h-2 bg-[#c5a059] rotate-45"></span>
+                        旋盤・複合加工
+                    </h4>
+                    <dl class="equipment-list">
+                        <dt>CNC複合旋盤</dt>
+                        <dd>QUICK TURN SMART 200M</dd>
+                        
+                        <dt>CNC旋盤</dt>
+                        <dd>TAC-6 (滝澤鉄工所)<span>加工径：Φ400 / 長さ：800</span></dd>
+                        
+                        <dt>NC旋盤</dt>
+                        <dd>QUICK TURN 28N (マザック)</dd>
+
+                        <dt>横NC盤</dt>
+                        <dd>YZB88SG (マツウラ)<span>高精度横型マシニング</span></dd>
+
+                        <dt>汎用旋盤・フライス</dt>
+                    
+                    </dl>
+                </div>
+
+                <!-- Others & Inspection -->
+                <div class="fade-in space-y-8" style="transition-delay: 200ms;">
+                    <h4 class="text-lg font-bold border-b border-[#c5a059]/30 pb-4 flex items-center gap-3">
+                        <span class="w-2 h-2 bg-[#c5a059] rotate-45"></span>
+                        検査・製缶設備
+                    </h4>
+                    <dl class="equipment-list">
+                        <dt>3D三次元測定機</dt>
+                        <dd>ミツトヨ製 高精度測定<span>複雑形状の幾何公差測定</span></dd>
+                        
+                        <dt>溶接機</dt>
+                        <dd>半自動溶接機 / TIG溶接機<span>架台・治具の製缶一貫対応</span></dd>
+
+                        <dt>その他</dt>
+                        <dd>CAD/CAMシステム <span>2D/3Dデータ各種受取可能</span></dd>
+                    </dl>
+                    <div class="mt-12 p-8 bg-black/30 border border-white/5 backdrop-blur-sm">
+                        <p class="text-[11px] text-slate-500 leading-loose italic">
+                            ※その他、各種測定工具、ボール盤、鋸盤等一通り完備しております。更新情報や詳細スペックにつきましては、お気軽にお問い合わせください。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Info -->
+    <section id="company" class="py-32 bg-[#0a0a0a]">
+        <div class="container mx-auto px-6">
+            <div class="fade-in text-center mb-20">
+                <p class="text-[#c5a059] text-[10px] tracking-[0.5em] mb-3 uppercase">Company Profile</p>
+                <h3 class="text-3xl md:text-4xl font-bold section-title font-serif">会社概要</h3>
+            </div>
+            
+            <div class="fade-in max-w-4xl mx-auto bg-[#1e293b]/20 p-8 md:p-16 border border-white/5">
+                <dl class="space-y-10">
+                    <div class="flex flex-col md:flex-row border-b border-white/10 pb-8">
+                        <dt class="md:w-1/3 text-[#c5a059] font-bold tracking-[0.3em] text-xs mb-4 md:mb-0">社名</dt>
+                        <dd class="md:w-2/3 text-white font-serif text-xl">有限会社 奥本鉄工所</dd>
+                    </div>
+                    <div class="flex flex-col md:flex-row border-b border-white/10 pb-8">
+                        <dt class="md:w-1/3 text-[#c5a059] font-bold tracking-[0.3em] text-xs mb-4 md:mb-0">創業</dt>
+                        <dd class="md:w-2/3 text-white font-light">昭和23年（1948年）2月 28日</dd>
+                    </div>
+                    <div class="flex flex-col md:flex-row border-b border-white/10 pb-8">
+                        <dt class="md:w-1/3 text-[#c5a059] font-bold tracking-[0.3em] text-xs mb-4 md:mb-0">代表者</dt>
+                        <dd class="md:w-2/3 text-white font-light">代表取締役 奥本 大介</dd>
+                    </div>
+                    <div class="flex flex-col md:flex-row border-b border-white/10 pb-8">
+                        <dt class="md:w-1/3 text-[#c5a059] font-bold tracking-[0.3em] text-xs mb-4 md:mb-0">所在地</dt>
+                        <dd class="md:w-2/3 text-white leading-relaxed font-light">
+                            〒734-0052<br>
+                            広島県広島市南区堀越２丁目15番９号<br>
+                            <a href="https://maps.google.com/?q=広島県広島市南区堀越２丁目15番９号" target="_blank" class="inline-block mt-3 text-[#c5a059] text-xs hover:underline">Google Mapsで表示</a>
+                        </dd>
+                    </div>
+                    <div class="flex flex-col md:flex-row border-b border-white/10 pb-8">
+                        <dt class="md:w-1/3 text-[#c5a059] font-bold tracking-[0.3em] text-xs mb-4 md:mb-0">連絡先</dt>
+                        <dd class="md:w-2/3 text-white">
+                            <div class="flex flex-col gap-4">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-[10px] bg-[#c5a059]/20 text-[#c5a059] px-3 py-1 font-bold">TEL</span>
+                                    <span class="text-xl tracking-wider">082-281-8574</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="text-[10px] bg-slate-700/50 text-slate-300 px-3 py-1 font-bold">FAX</span>
+                                    <span class="text-xl tracking-wider">082-283-8509</span>
+                                </div>
+                            </div>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-zinc-950 border-t border-[#c5a059]/10">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="fade-in text-center mb-24">
+                <h3 class="text-3xl md:text-4xl font-bold mb-6 font-serif">お問い合わせ</h3>
+                <p class="text-[#c5a059] tracking-[0.5em] text-[10px] uppercase">Get in Touch</p>
+                <div class="w-12 h-0.5 bg-[#c5a059] mx-auto mt-8"></div>
+            </div>
+            
+            <div class="fade-in bg-black/40 p-8 md:p-16 border border-white/5 backdrop-blur-sm">
+                <form id="contactForm" class="grid grid-cols-1 md:grid-cols-2 gap-10 text-white">
+                    <div class="space-y-3">
+                        <label class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold">Company / Name <span class="text-red-800">*</span></label>
+                        <input type="text" required placeholder="貴社名・お名前" class="w-full bg-transparent border-b border-slate-800 py-3 focus:border-[#c5a059] outline-none transition-all duration-300 text-sm">
+                    </div>
+                    <div class="space-y-3">
+                        <label class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold">Mail Address <span class="text-red-800">*</span></label>
+                        <input type="email" required placeholder="example@domain.com" class="w-full bg-transparent border-b border-slate-800 py-3 focus:border-[#c5a059] outline-none transition-all duration-300 text-sm">
+                    </div>
+                    <div class="md:col-span-2 space-y-3">
+                        <label class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold">Message</label>
+                        <textarea rows="5" placeholder="加工のご相談、お見積り依頼など、詳細をご記入ください。" class="w-full bg-transparent border-b border-slate-800 py-3 focus:border-[#c5a059] outline-none transition-all duration-300 text-sm resize-none"></textarea>
+                    </div>
+                    <div class="md:col-span-2 pt-10 text-center">
+                        <button type="submit" class="inline-block px-20 py-5 bg-[#c5a059] text-black font-bold tracking-[0.3em] text-sm hover:bg-[#d4b476] transition-all cursor-pointer shadow-xl shadow-black/40">
+                            内容を確認して送信する
+                        </button>
+                    </div>
+                    <div id="successMsg" class="hidden md:col-span-2 bg-[#c5a059]/10 border border-[#c5a059]/30 p-6 text-[#c5a059] font-bold text-center mt-6 tracking-widest">
+                        お問い合わせありがとうございます。メッセージが送信されました。<br>
+                        <span class="text-xs font-normal mt-2 block">内容を確認次第、担当者よりご連絡させていただきます。</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-black text-slate-600 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-12 mb-16">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 border border-[#c5a059]/50 flex items-center justify-center rounded-sm">
+                        <span class="text-[#c5a059] font-bold text-sm font-serif">奥</span>
+                    </div>
+                    <div class="text-left">
+                        <h1 class="text-sm font-bold tracking-widest text-white leading-tight">有限会社 奥本鉄工所</h1>
+                        <p class="text-[9px] tracking-wider mt-1 uppercase">Precision Metal Machining Hiroshima</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-10 text-[10px] tracking-[0.2em] font-medium uppercase">
+                    <a href="#home" class="hover:text-white transition-colors">Home</a>
+                    <a href="#services" class="hover:text-white transition-colors">Service</a>
+                    <a href="#equipment" class="hover:text-white transition-colors">Equipment</a>
+                    <a href="#company" class="hover:text-white transition-colors">Company</a>
+                </div>
+            </div>
+
+            <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[10px] tracking-[0.1em]">© 2024 OKUMOTO IRON WORKS LTD. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-8 text-[9px] tracking-widest uppercase opacity-60">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Cookies Setting</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Mobile Menu Toggle
+        const menuOverlay = document.getElementById('mobile-menu-overlay');
+        function toggleMenu() {
+            menuOverlay.classList.toggle('hidden');
+            menuOverlay.classList.toggle('flex');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        // Form Submission Logic
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const successMsg = document.getElementById('successMsg');
+            
+            btn.innerText = '送信中...';
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            
+            // Simulating API call
+            setTimeout(() => {
+                btn.style.display = 'none';
+                successMsg.classList.remove('hidden');
+                contactForm.reset();
+            }, 1800);
+        });
+
+        // Sticky Header Transparency
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-black/95');
+                header.classList.remove('bg-black/80');
+            } else {
+                header.classList.add('bg-black/80');
+                header.classList.remove('bg-black/95');
+            }
+        });
+    </script>
+</body>
+</html>
