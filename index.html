@@ -105,13 +105,10 @@
     <!-- Header -->
     <header class="fixed w-full bg-black/80 backdrop-blur-xl border-b border-white/5 z-50">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#home" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 border-2 border-[#c5a059] flex items-center justify-center rounded-sm group-hover:bg-[#c5a059] transition-colors duration-300">
-                    <span class="text-[#c5a059] group-hover:text-black font-bold text-xl font-serif">奥</span>
-                </div>
+            <a href="#home" class="flex items-center group">
                 <div class="flex flex-col">
-                    <h1 class="text-lg font-bold tracking-widest text-white leading-tight">有限会社 奥本鉄工所</h1>
-                    <span class="text-[9px] text-[#c5a059] tracking-[0.2em] uppercase font-medium">Okumoto Iron Works Ltd.</span>
+                    <h1 class="text-xl font-bold tracking-[0.2em] text-white leading-tight transition-colors group-hover:text-[#c5a059]">有限会社 奥本鉄工所</h1>
+                    <span class="text-[9px] text-[#c5a059] tracking-[0.3em] uppercase font-medium mt-1">Okumoto Iron Works Ltd.</span>
                 </div>
             </a>
             
@@ -188,7 +185,7 @@
                     </div>
                     <h4 class="text-xl font-bold mb-6 text-white tracking-widest font-serif">複合・旋削加工</h4>
                     <p class="text-slate-400 leading-loose text-sm font-light">
-                        最新のNC旋盤・複合旋盤（MAZAK QUICK TURNシリーズ等）を駆使。複雑な形状の旋削から、±μm単位の精密仕上げまで、高品質な加工を実現します。
+                        最新のNC旋盤・複合旋盤を駆使。複雑な形状の旋削から、±μm単位の精密仕上げまで、高品質な加工を実現します。
                     </p>
                 </div>
 
@@ -196,7 +193,7 @@
                     <div class="w-14 h-14 mb-10 flex items-center justify-center bg-white/5 border border-white/10 group-hover:border-[#c5a059]/50 transition-all duration-500">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#c5a059]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
                     </div>
-                    <h4 class="text-xl font-bold mb-6 text-white tracking-widest font-serif">大型・5軸マシニング</h4>
+                    <h4 class="text-xl font-bold mb-6 text-white tracking-widest font-serif">マシニング加工</h4>
                     <p class="text-slate-400 leading-loose text-sm font-light">
                         X2000mmの大型加工に対応するMILLACや、ワンチャックで複雑形状を削り出す5軸加工機（MX-520）を保有。工程集約による高効率な製作が可能です。
                     </p>
@@ -208,7 +205,7 @@
                     </div>
                     <h4 class="text-xl font-bold mb-6 text-white tracking-widest font-serif">一貫製作・品質保証</h4>
                     <p class="text-slate-400 leading-loose text-sm font-light">
-                        製缶・溶接から精密測定まで。3D測定器による厳格な品質検査を行い、協力会社との連携により熱処理・表面処理を含めた一貫体制を提供します。
+                        材料調達から製缶・機械加工・精密測定まで。3D測定器による厳格な品質検査を行い、協力会社との連携により熱処理・表面処理を含めた一貫体制を提供します。
                     </p>
                 </div>
             </div>
@@ -267,17 +264,19 @@
                         マシニング・5軸加工
                     </h4>
                     <dl class="equipment-list">
+                       <dt>5軸加工機</dt>
+                        <dd>MX-520 (マツウラ)<span>ストローク：X630 / Y520 / Z450</span></dd> 
+                        
+                    
                         <dt>マシニングセンタ</dt>
                         <dd>MILLAC 852VⅡ (オークマ)<span>ストローク：X2000 / Y850 / Z750</span></dd>
                         
-                        <dt>5軸加工機</dt>
-                        <dd>MX-520 (マツウラ)<span>ストローク：X630 / Y520 / Z450</span></dd>
                         
-                        <dt>立形マシニングセンタ</dt>
+                        
+                        <dt>マシニングセンタ</dt>
                         <dd>MB-56VA (オークマ)<span>ストローク：X1050 / Y560 / Z460</span></dd>
 
-                        
-    
+                    
                     </dl>
                 </div>
 
@@ -288,19 +287,19 @@
                         旋盤・複合加工
                     </h4>
                     <dl class="equipment-list">
-                        <dt>CNC複合旋盤</dt>
-                        <dd>QUICK TURN SMART 200M</dd>
+                        <dt>NC複合旋盤</dt>
+                        <dd>QUICK TURN SMART 200M  <span>加工径：Φ250 / 長さ：450</span></dd>
                         
-                        <dt>CNC旋盤</dt>
-                        <dd>TAC-6 (滝澤鉄工所)<span>加工径：Φ400 / 長さ：800</span></dd>
+                        <dt>NC旋盤</dt>
+                        <dd>TAKIZAWA TAC-6 <span>加工径：Φ400 / 長さ：800</span></dd>
                         
                         <dt>NC旋盤</dt>
                         <dd>QUICK TURN 28N (マザック)</dd>
 
                         <dt>横NC盤</dt>
-                        <dd>YZB88SG (マツウラ)<span>高精度横型マシニング</span></dd>
+                        <dd>YZB88SG </dd>
 
-                        <dt>汎用旋盤・フライス</dt>
+                        <dt>汎用旋盤</dt>
                     
                     </dl>
                 </div>
@@ -309,14 +308,14 @@
                 <div class="fade-in space-y-8" style="transition-delay: 200ms;">
                     <h4 class="text-lg font-bold border-b border-[#c5a059]/30 pb-4 flex items-center gap-3">
                         <span class="w-2 h-2 bg-[#c5a059] rotate-45"></span>
-                        検査・製缶設備
+                        その他設備
                     </h4>
                     <dl class="equipment-list">
-                        <dt>3D三次元測定機</dt>
-                        <dd>ミツトヨ製 高精度測定<span>複雑形状の幾何公差測定</span></dd>
+                        <dt>三次元測定機</dt>
+                
                         
                         <dt>溶接機</dt>
-                        <dd>半自動溶接機 / TIG溶接機<span>架台・治具の製缶一貫対応</span></dd>
+                        <dd>半自動溶接機 （ダイヘン）</dd>
 
                         <dt>その他</dt>
                         <dd>CAD/CAMシステム <span>2D/3Dデータ各種受取可能</span></dd>
@@ -422,14 +421,9 @@
     <footer class="py-20 bg-black text-slate-600 border-t border-white/5">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row justify-between items-center gap-12 mb-16">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 border border-[#c5a059]/50 flex items-center justify-center rounded-sm">
-                        <span class="text-[#c5a059] font-bold text-sm font-serif">奥</span>
-                    </div>
-                    <div class="text-left">
-                        <h1 class="text-sm font-bold tracking-widest text-white leading-tight">有限会社 奥本鉄工所</h1>
-                        <p class="text-[9px] tracking-wider mt-1 uppercase">Precision Metal Machining Hiroshima</p>
-                    </div>
+                <div class="flex flex-col">
+                    <h1 class="text-sm font-bold tracking-widest text-white leading-tight">有限会社 奥本鉄工所</h1>
+                    <p class="text-[9px] tracking-wider mt-1 uppercase">Precision Metal Machining Hiroshima</p>
                 </div>
                 
                 <div class="flex gap-10 text-[10px] tracking-[0.2em] font-medium uppercase">
